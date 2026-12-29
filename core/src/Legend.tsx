@@ -30,7 +30,6 @@ export default function Legend({
         {Object.keys(panelColors || {}).map((num, key) => {
           const rectProps = {
             ...props,
-            key,
             x: (size + 1) * key + leftPad,
             y: rectY,
             // y: topPad + rectSize * 8 + 6,
@@ -38,7 +37,7 @@ export default function Legend({
             width: size,
             height: size,
           };
-          if (legendRender) return legendRender(rectProps);
+          if (legendRender) return <Fragment key={key}>{legendRender(rectProps)}</Fragment>;
           return <Rect {...rectProps} key={key} />;
         })}
       </Fragment>
