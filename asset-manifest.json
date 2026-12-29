@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/static/css/main.316054d1.css",
-    "main.js": "/static/js/main.6daf83f4.js",
+    "main.js": "/static/js/main.0b28368a.js",
     "refractor-prismjs-vendor.js": "/static/js/refractor-prismjs-vendor.fc5b91f9.js",
     "micromark-vendor.js": "/static/js/micromark-vendor.2b9c0b8e.js",
     "parse5-vendor.js": "/static/js/parse5-vendor.558bf616.js",
     "react-vendor.js": "/static/js/react-vendor.83fb2b55.js",
     "index.html": "/index.html",
     "main.316054d1.css.map": "/static/css/main.316054d1.css.map",
-    "main.6daf83f4.js.map": "/static/js/main.6daf83f4.js.map",
+    "main.0b28368a.js.map": "/static/js/main.0b28368a.js.map",
     "refractor-prismjs-vendor.fc5b91f9.js.map": "/static/js/refractor-prismjs-vendor.fc5b91f9.js.map",
     "micromark-vendor.2b9c0b8e.js.map": "/static/js/micromark-vendor.2b9c0b8e.js.map",
     "parse5-vendor.558bf616.js.map": "/static/js/parse5-vendor.558bf616.js.map",
@@ -20,6 +20,6 @@
     "static/js/parse5-vendor.558bf616.js",
     "static/js/react-vendor.83fb2b55.js",
     "static/css/main.316054d1.css",
-    "static/js/main.6daf83f4.js"
+    "static/js/main.0b28368a.js"
   ]
 }
