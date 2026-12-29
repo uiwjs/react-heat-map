@@ -73,7 +73,7 @@ export default function SVG(props: SVGProps) {
 
   useEffect(() => {
     setTopPad(!!monthLabels ? defaultTopPad : 5);
-  }, [monthLabels]);
+  }, [monthLabels, defaultTopPad]);
 
   const initStartDate = useMemo(() => {
     if (isValidDate(startDate)) {
@@ -90,8 +90,10 @@ export default function SVG(props: SVGProps) {
     fontSize: 10,
   } as CSSProperties;
 
-  const monthRectY = monthPlacement === 'top' ? 15 : 15 * 7 + space
-  const legendTopPad = monthPlacement === 'top' ? topPad + rectSize * 8 + 6 : (!!monthLabels ? (topPad + rectSize + space) : topPad) + rectSize * 8 + 6;
+  const gridHeight = 7 * (rectSize + space);
+  const monthRectY = monthPlacement === 'top' ? 15 : topPad + gridHeight + 11;
+  const legendTopPad =
+    monthPlacement === 'bottom' && !!monthLabels ? monthRectY + 5 : topPad + gridHeight + rectSize - 8;
   return (
     <svg ref={svgRef} style={{ ...styl, ...style }} {...other}>
       {legendCellSize !== 0 && (
