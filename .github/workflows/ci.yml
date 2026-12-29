@@ -13,8 +13,8 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
@@ -23,11 +23,19 @@ jobs:
       - run: npm run build
       - run: npm run bundle
       - run: npm run bundle:min
+      - working-directory: core
+        run: npm run coverage
       - run: npm run doc
 
       - working-directory: core
         run: |
           npm run type-check
+          
+      - name: Create Coverage Badges
+        uses: jaywcjlove/coverage-badges-cli@main
+        working-directory: core
+        with:
+          output: www/build/badges.svg
 
       - name: Generate Contributors Images
         uses: jaywcjlove/github-action-contributors@main
