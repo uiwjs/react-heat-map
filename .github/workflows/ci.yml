@@ -36,6 +36,8 @@ jobs:
         with:
           source: core/coverage/coverage-summary.json
           output: www/build/badges.svg
+          
+      - run: cp -rp core/coverage/lcov-report ./www/build/
 
       - name: Generate Contributors Images
         uses: jaywcjlove/github-action-contributors@main
