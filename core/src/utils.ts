@@ -84,7 +84,8 @@ export function existColor(num: number = 0, nums: number[], panelColors: Record<
 }
 
 export const convertPanelColors = (colors: string[], maxCount: number): Record<number, string> => {
-  const step = Math.ceil(maxCount / (colors.length - 1));
+  // Without any count the step would be 0 and every color would end up under the key 0.
+  const step = Math.ceil(maxCount / (colors.length - 1)) || 1;
   const panelColors: Record<number, string> = {};
   colors.forEach((color, index) => {
     panelColors[index * step] = color;
