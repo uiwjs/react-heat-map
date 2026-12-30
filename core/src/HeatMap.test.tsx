@@ -37,6 +37,22 @@ it('uses object panelColors and a custom rectRender', () => {
   expect(container.querySelector('[data-date="2016/1/11"]')!.getAttribute('fill')).toBe('#0a0');
 });
 
+it('uses decimal numbers in panelColors', () => {
+  const { container } = render(
+    <HeatMap
+      startDate={startDate}
+      value={[
+        { date: '2016/01/11', count: 1 },
+        { date: '2016/01/12', count: 2.5 },
+        { date: '2016/01/13', count: 9 },
+      ]}
+      panelColors={{ 0: '#eee', 1.5: '#6c6', 4.5: '#0a0' }}
+    />,
+  );
+  const fills = [11, 12, 13].map((day) => container.querySelector(`[data-date="2016/1/${day}"]`)!.getAttribute('fill'));
+  expect(fills).toEqual(['#6c6', '#0a0', '#0a0']);
+});
+
 it('hides week labels, month labels, and the legend when asked', () => {
   const { container } = render(
     <HeatMap startDate={startDate} weekLabels={false} monthLabels={false} legendCellSize={0} />,
