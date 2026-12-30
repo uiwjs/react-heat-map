@@ -27,7 +27,8 @@ const generateData = (colNum: number, monthLabels: false | string[], startDate: 
       return null;
     })
     .filter(Boolean)
-    .filter((item, idx, list) => list[idx - 1] && list[idx - 1]!.month !== item!.month);
+    // The first week that starts in a month gets its label.
+    .filter((item) => item!.day <= 7);
 };
 
 export const LabelsMonth = ({
