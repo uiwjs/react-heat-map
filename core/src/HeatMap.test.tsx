@@ -99,6 +99,25 @@ it('covers legend defaults and empty panelColors', () => {
   expect(fallback.container.querySelector('rect')!.getAttribute('width')).toBe('15');
 });
 
+it('labels the month of the first column when it starts there', () => {
+  const labels = (start: Date) => {
+    const { container } = render(<HeatMap startDate={start} />);
+    return Array.from(container.querySelectorAll('text[data-size]')).map((elm) => [
+      elm.textContent,
+      Number(elm.getAttribute('dx')) / 13,
+    ]);
+  };
+  // 2023/1/1 is a Sunday, the week of 2016/1/1 starts in December
+  expect(labels(new Date(2023, 0, 1)).slice(0, 2)).toEqual([
+    ['Jan', 0],
+    ['Feb', 5],
+  ]);
+  expect(labels(new Date(2016, 0, 1)).slice(0, 2)).toEqual([
+    ['Jan', 1],
+    ['Feb', 6],
+  ]);
+});
+
 it('covers month and week label defaults', () => {
   const month = render(
     <svg>
