@@ -1,6 +1,7 @@
 import React, { Fragment, useMemo } from 'react';
 import { Rect, RectProps } from './Rect';
 import { SVGProps } from './SVG';
+import { numberSort } from './utils';
 
 export interface LegendProps extends RectProps {
   panelColors: SVGProps['panelColors'];
@@ -27,13 +28,13 @@ export default function Legend({
   return useMemo(
     () => (
       <Fragment>
-        {Object.keys(panelColors || {}).map((num, key) => {
+        {numberSort(Object.keys(panelColors || {}).map(Number)).map((num, key) => {
           const rectProps = {
             ...props,
             x: (size + 1) * key + leftPad,
             y: rectY,
             // y: topPad + rectSize * 8 + 6,
-            fill: panelColors![Number(num)],
+            fill: panelColors![num],
             width: size,
             height: size,
           };
